@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>سؤال صغير</title>
+<meta name="claude:search" content="صفحة حب رومانسية بالعربي. بتسأل الزائر سؤال واحد: صالوحة ولا زعولة؟ مع زرارين. بعد الاختيار بيظهر عدّاد أيام وشهور وساعات من تاريخ مهم ورسالة حب. تصميم وردي ناعم وقلوب طايرة.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff0f3;--card:#ffffff;--text:#4a1d2b;--muted:#9a6275;--accent:#e63e6d;--accent2:#ff8fab;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a0f1a;--card:#3a1727;--text:#ffe3ea;--muted:#d99ab0;--accent:#ff6b94;--accent2:#c9365f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2a0f1a;--card:#3a1727;--text:#ffe3ea;--muted:#d99ab0;--accent:#ff6b94;--accent2:#c9365f;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:'Cairo',Tahoma,Arial,sans-serif;min-height:100vh;overflow-x:hidden;text-align:center}
+main{position:relative;z-index:2;max-width:480px;margin:0 auto;padding:40px 18px}
+.heart-main{font-size:76px;animation:beat 1.2s infinite;display:inline-block}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+h1{font-size:2.2rem;font-weight:900;margin:10px 0 24px;color:var(--accent)}
+.card{background:var(--card);border-radius:22px;padding:22px;margin:16px 0;box-shadow:0 8px 24px rgba(230,62,109,.15)}
+.btns{display:flex;gap:12px;justify-content:center}
+button{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:0;border-radius:30px;padding:14px 30px;font:inherit;font-weight:700;font-size:1.15rem;cursor:pointer}
+button.no{background:transparent;color:var(--muted);border:2px solid var(--accent2)}
+button:active{transform:scale(.96)}
+.date{color:var(--muted);margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 18px}
+.cell{background:var(--bg);border-radius:16px;padding:12px 4px}
+.cell b{display:block;font-size:1.5rem;font-weight:900;color:var(--accent);line-height:1.1}
+.cell span{font-size:.85rem;color:var(--muted)}
+.letter{line-height:1.9;font-size:1.1rem;white-space:pre-line;margin:0}
+.fl{position:fixed;bottom:-40px;z-index:1;opacity:.6;animation:up linear forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <div class="heart-main">❤️</div>
+  <div id="ask">
+    <h1>صالوحة ولا زعولة؟</h1>
+    <div class="btns">
+      <button id="yes">صالوحة 🥰</button>
+      <button id="no" class="no">زعولة 😤</button>
+    </div>
+  </div>
+  <div id="reveal" hidden>
+    <div class="card">
+      <p class="date">بقالنا مع بعض</p>
+      <div class="grid" id="grid"></div>
+      <p class="letter" id="letter"></p>
+    </div>
+  </div>
+</main>
+<audio id="song" preload="auto" src="song.mp3"></audio>
+<script>
+const START="2025-10-10T00:00:00";
+const LETTER_YES=`حقك عليا يا بنوتي أنا آسف والله معرفش أنا زعلتك في إيه بس مش مهم المهم عندي إنك ما تكونيش زعلانة مني أنا والله بحبك وبحبك أوي وبعشقك كده وبموووت فيكي ومليش غيرك ف سامحيني لو كنت زعلتك في أي حاجة عشان والله ما كان قصدي أبدًا أزعلك ومحدش بيكون قاصد يزعل بنوتة منه حقك عليا يا حبيبتي
+
+وربنا يخليكي ليا يا رب ويجمعنا سوا في حلاله قريب أوي وتكوني حلالي وأفضل معاكي العمر كله بعشقك يا سندوستي 😍♥️`;
+const LETTER_NO=`اغبطي راسك ف الحيط ي عمري عشان مش هسيبك بردو انتي بتاعتي 😍`;
+const $=id=>document.getElementById(id);
+function addM(d,k){const r=new Date(d),day=r.getDate();r.setMonth(r.getMonth()+k);if(r.getDate()!==day)r.setDate(0);return r}
+function tick(){
+  const s=new Date(START),n=new Date();
+  let t=(n.getFullYear()-s.getFullYear())*12+n.getMonth()-s.getMonth();
+  if(addM(s,t)>n)t--;
+  if(t<0)t=0;
+  const ms=Math.max(0,n-s);
+  const v=[[Math.floor(t/12),'سنة'],[t,'شهر'],[Math.floor(ms/6048e5),'أسبوع'],[Math.floor(ms/864e5),'يوم'],[Math.floor(ms/36e5),'ساعة'],[Math.floor(ms/6e4),'دقيقة']];
+  $('grid').innerHTML=v.map(x=>'<div class="cell"><b>'+x[0].toLocaleString('en-US')+'</b><span>'+x[1]+'</span></div>').join('');
+}
+function heart(){
+  const h=document.createElement('div');h.className='fl';
+  h.textContent=['❤️','💖','💕','💗'][Math.floor(Math.random()*4)];
+  h.style.left=Math.random()*95+'%';h.style.fontSize=(16+Math.random()*26)+'px';
+  h.style.animationDuration=(5+Math.random()*5)+'s';
+  document.body.appendChild(h);setTimeout(()=>h.remove(),10500);
+}
+setInterval(heart,800);
+function show(L){
+  tick();setInterval(tick,1000);$('letter').textContent=L;
+  $('ask').hidden=true;$('reveal').hidden=false;
+  for(let i=0;i<14;i++)setTimeout(heart,i*90);
+}
+$('yes').onclick=()=>{try{const a=$('song');a.currentTime=8;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}show(LETTER_YES)};
+$('no').onclick=()=>show(LETTER_NO);
+</script>
+</body>
+</html>
